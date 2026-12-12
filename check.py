@@ -138,7 +138,7 @@ def main() -> None:
     m = re.search(r'<script type="application/json" id="dataset">(.*?)</script>', html, re.S)
     check("dataset inside index.html equals data/benchmarks.json",
           bool(m) and json.loads(m.group(1)) == ds)
-    loads = re.findall(r"<script[^>]+src=|<link\b|<img\b|<iframe\b|fetch\(|XMLHttpRequest|"
+    loads = re.findall(r"<script[^>]+src=|<link\b(?! rel=\"icon\" href=\"data:,\">)|<img\b|<iframe\b|fetch\(|XMLHttpRequest|"
                        r"@import|url\(|sendBeacon|WebSocket|localStorage|sessionStorage|"
                        r"document\.cookie", html)
     check("page loads nothing from the network and stores nothing", not loads, str(loads))
