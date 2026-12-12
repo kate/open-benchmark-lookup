@@ -45,6 +45,7 @@ figures (CSV). A toggle shows each result as raw JSON.
 | `data/` | The dataset (JSON) and the two CSV downloads. Generated. |
 | `sources/` | The official Massachusetts workbook, unchanged, and the saved NAEP data service response |
 | `checks/extraction_b_ma_g4_math.csv` | A second, independent extraction of the 110 Massachusetts rows |
+| `LICENSE` | Apache License 2.0, for the code only |
 
 ## Rebuild and check
 
@@ -75,6 +76,18 @@ A release build stops if any shipped source has an open reuse check.
 - **NAEP cut scores.** 214, 249 and 282 come from published NCES and NAGB pages. They are not in the saved NAEP response.
 - **"Special form".** The Massachusetts workbook labels scale form 2 "special form" and does not define it.
 - **One grade, one subject.** v0.1 covers grade 4 math only.
+
+## License
+
+The code in this repository is licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE).
+
+The code license applies to the software only: `build.py`, `check.py`, `check_engine.js`,
+`engine.js`, `page.template.html` and the code inside `index.html`.
+
+It does not apply to the benchmark data. Each benchmark dataset carries its own recorded source
+reuse terms, in the `reuse_constraints` field of its record and in the table "Reuse status of each
+source" above. This covers the files in `sources/`, `data/` and `checks/`, and the dataset inside
+`index.html`.
 
 ## Notes
 
