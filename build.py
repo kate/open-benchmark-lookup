@@ -131,7 +131,7 @@ def ma_record() -> dict:
                         "2 = special form. The source file does not define 'special form'."),
             "comparison_population": (
                 "None. The level compares a score with the Massachusetts grade 4 expectations, "
-                "not with other students. The source prints no percentile."),
+                "not with other students."),
             "geography": "Massachusetts",
             "source": {
                 "agency": "Massachusetts Department of Elementary and Secondary Education (DESE)",

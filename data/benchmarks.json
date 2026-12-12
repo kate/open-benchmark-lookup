@@ -18,7 +18,7 @@
         "grade": "4",
         "administration": "Spring 2025",
         "version": "Two scale forms, as the source labels them: 1 = standard form, 2 = special form. The source file does not define 'special form'.",
-        "comparison_population": "None. The level compares a score with the Massachusetts grade 4 expectations, not with other students. The source prints no percentile.",
+        "comparison_population": "None. The level compares a score with the Massachusetts grade 4 expectations, not with other students.",
         "geography": "Massachusetts",
         "source": {
           "agency": "Massachusetts Department of Elementary and Secondary Education (DESE)",
