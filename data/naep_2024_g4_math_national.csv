@@ -1,0 +1,14 @@
+assessment_id,measure,label,value,rounded
+naep-math-g4-2024-national,average_scale_score,national average,237.49,237
+naep-math-g4-2024-national,cut_score,NAEP Basic,214,214
+naep-math-g4-2024-national,cut_score,NAEP Proficient,249,249
+naep-math-g4-2024-national,cut_score,NAEP Advanced,282,282
+naep-math-g4-2024-national,percentile_score,10th,190.97,191
+naep-math-g4-2024-national,percentile_score,25th,215.29,215
+naep-math-g4-2024-national,percentile_score,50th,240.04,240
+naep-math-g4-2024-national,percentile_score,75th,261.8,262
+naep-math-g4-2024-national,percentile_score,90th,279.71,280
+naep-math-g4-2024-national,percent_of_students,below NAEP Basic,23.99,24
+naep-math-g4-2024-national,percent_of_students,at or above NAEP Basic,76.01,76
+naep-math-g4-2024-national,percent_of_students,at or above NAEP Proficient,39.48,39
+naep-math-g4-2024-national,percent_of_students,at NAEP Advanced,8.68,9

@@ -1,0 +1,904 @@
+{
+  "dataset": {
+    "name": "Open Benchmark Lookup",
+    "version": "0.1",
+    "built": "2026-12-12",
+    "release_status": "release_ready",
+    "release_blockers": [],
+    "contains_student_records": false
+  },
+  "assessments": [
+    {
+      "assessment_id": "ma-mcas-math-g4-2025-spring",
+      "kind": "state_raw_score_table",
+      "display_name": "Massachusetts MCAS - Grade 4 Mathematics - Spring 2025",
+      "accepts_individual_scores": true,
+      "record": {
+        "assessment": "Massachusetts Comprehensive Assessment System (MCAS) Mathematics",
+        "grade": "4",
+        "administration": "Spring 2025",
+        "version": "Two scale forms, as the source labels them: 1 = standard form, 2 = special form. The source file does not define 'special form'.",
+        "comparison_population": "None. The level compares a score with the Massachusetts grade 4 expectations, not with other students. The source prints no percentile.",
+        "geography": "Massachusetts",
+        "source": {
+          "agency": "Massachusetts Department of Elementary and Secondary Education (DESE)",
+          "title": "Raw-to-Scaled Score Conversion Tables: Spring 2025 English Language Arts, Mathematics, Science and Technology/Engineering, and Civics Tests",
+          "url": "https://www.doe.mass.edu/mcas/2025/results/spring-conversion.xlsx",
+          "listed_on": "https://www.doe.mass.edu/mcas/results.html?yr=2025",
+          "worksheet": "spr.2025 gr. 3-8 ELA, math, STE",
+          "file_sha256": "9bc68286e12e48709056260fd2efcfed0bdd882eb7a29c7fd99aab18df9ac606",
+          "retrieved": "2026-12-12"
+        },
+        "reuse_constraints": {
+          "reuse_status": "linked_policy_ambiguous",
+          "public_render_eligible": true,
+          "note": "DESE's policy page links to the 2006 Mass.gov EOHHS policy permitting free, unaltered redistribution. Two ambiguities remain: the policy text names EOHHS rather than DESE, and 'unaltered' is undefined for reformatted numeric extracts. Values are reproduced unchanged from the official workbook.",
+          "eligibility_basis": "Owner decision (Kate, 2026-12-12): ship with the policy gap flagged. No statement found restricts reuse of this file. This is not an open-data license. The data is free of charge and credits DESE.",
+          "policy_url": "https://www.mass.gov/policy-statement/permissions-to-reproduce-content-or-images"
+        }
+      },
+      "scale": {
+        "name": "MCAS scaled score",
+        "min": 440,
+        "max": 560
+      },
+      "level_set": [
+        {
+          "code": "NM",
+          "label": "Not Meeting Expectations",
+          "scaled_min": 440,
+          "scaled_max": 469
+        },
+        {
+          "code": "PM",
+          "label": "Partially Meeting Expectations",
+          "scaled_min": 470,
+          "scaled_max": 499
+        },
+        {
+          "code": "M",
+          "label": "Meeting Expectations",
+          "scaled_min": 500,
+          "scaled_max": 529
+        },
+        {
+          "code": "E",
+          "label": "Exceeding Expectations",
+          "scaled_min": 530,
+          "scaled_max": 560
+        }
+      ],
+      "comparison_scope": "state",
+      "percentile_published": false,
+      "forms": [
+        {
+          "scale_form": 1,
+          "label": "standard form",
+          "raw_min": 0,
+          "raw_max": 54,
+          "row_count": 55
+        },
+        {
+          "scale_form": 2,
+          "label": "special form",
+          "raw_min": 0,
+          "raw_max": 54,
+          "row_count": 55
+        }
+      ],
+      "verification": "Two independent extractions of the 110 rows agree (see check.py). Each row's level matches the scaled-score range printed on the workbook's Achievement Levels sheet.",
+      "rows": [
+        {
+          "scale_form": 1,
+          "raw_score": 0,
+          "scaled_score": 440,
+          "achievement_level": "NM"
+        },
+        {
+          "scale_form": 1,
+          "raw_score": 1,
+          "scaled_score": 440,
+          "achievement_level": "NM"
+        },
+        {
+          "scale_form": 1,
+          "raw_score": 2,
+          "scaled_score": 441,
+          "achievement_level": "NM"
+        },
+        {
+          "scale_form": 1,
+          "raw_score": 3,
+          "scaled_score": 441,
+          "achievement_level": "NM"
+        },
+        {
+          "scale_form": 1,
+          "raw_score": 4,
+          "scaled_score": 442,
+          "achievement_level": "NM"
+        },
+        {
+          "scale_form": 1,
+          "raw_score": 5,
+          "scaled_score": 442,
+          "achievement_level": "NM"
+        },
+        {
+          "scale_form": 1,
+          "raw_score": 6,
+          "scaled_score": 443,
+          "achievement_level": "NM"
+        },
+        {
+          "scale_form": 1,
+          "raw_score": 7,
+          "scaled_score": 448,
+          "achievement_level": "NM"
+        },
+        {
+          "scale_form": 1,
+          "raw_score": 8,
+          "scaled_score": 452,
+          "achievement_level": "NM"
+        },
+        {
+          "scale_form": 1,
+          "raw_score": 9,
+          "scaled_score": 455,
+          "achievement_level": "NM"
+        },
+        {
+          "scale_form": 1,
+          "raw_score": 10,
+          "scaled_score": 458,
+          "achievement_level": "NM"
+        },
+        {
+          "scale_form": 1,
+          "raw_score": 11,
+          "scaled_score": 461,
+          "achievement_level": "NM"
+        },
+        {
+          "scale_form": 1,
+          "raw_score": 12,
+          "scaled_score": 464,
+          "achievement_level": "NM"
+        },
+        {
+          "scale_form": 1,
+          "raw_score": 13,
+          "scaled_score": 466,
+          "achievement_level": "NM"
+        },
+        {
+          "scale_form": 1,
+          "raw_score": 14,
+          "scaled_score": 468,
+          "achievement_level": "NM"
+        },
+        {
+          "scale_form": 1,
+          "raw_score": 15,
+          "scaled_score": 470,
+          "achievement_level": "PM"
+        },
+        {
+          "scale_form": 1,
+          "raw_score": 16,
+          "scaled_score": 473,
+          "achievement_level": "PM"
+        },
+        {
+          "scale_form": 1,
+          "raw_score": 17,
+          "scaled_score": 474,
+          "achievement_level": "PM"
+        },
+        {
+          "scale_form": 1,
+          "raw_score": 18,
+          "scaled_score": 476,
+          "achievement_level": "PM"
+        },
+        {
+          "scale_form": 1,
+          "raw_score": 19,
+          "scaled_score": 478,
+          "achievement_level": "PM"
+        },
+        {
+          "scale_form": 1,
+          "raw_score": 20,
+          "scaled_score": 480,
+          "achievement_level": "PM"
+        },
+        {
+          "scale_form": 1,
+          "raw_score": 21,
+          "scaled_score": 482,
+          "achievement_level": "PM"
+        },
+        {
+          "scale_form": 1,
+          "raw_score": 22,
+          "scaled_score": 483,
+          "achievement_level": "PM"
+        },
+        {
+          "scale_form": 1,
+          "raw_score": 23,
+          "scaled_score": 485,
+          "achievement_level": "PM"
+        },
+        {
+          "scale_form": 1,
+          "raw_score": 24,
+          "scaled_score": 486,
+          "achievement_level": "PM"
+        },
+        {
+          "scale_form": 1,
+          "raw_score": 25,
+          "scaled_score": 488,
+          "achievement_level": "PM"
+        },
+        {
+          "scale_form": 1,
+          "raw_score": 26,
+          "scaled_score": 489,
+          "achievement_level": "PM"
+        },
+        {
+          "scale_form": 1,
+          "raw_score": 27,
+          "scaled_score": 491,
+          "achievement_level": "PM"
+        },
+        {
+          "scale_form": 1,
+          "raw_score": 28,
+          "scaled_score": 492,
+          "achievement_level": "PM"
+        },
+        {
+          "scale_form": 1,
+          "raw_score": 29,
+          "scaled_score": 494,
+          "achievement_level": "PM"
+        },
+        {
+          "scale_form": 1,
+          "raw_score": 30,
+          "scaled_score": 495,
+          "achievement_level": "PM"
+        },
+        {
+          "scale_form": 1,
+          "raw_score": 31,
+          "scaled_score": 497,
+          "achievement_level": "PM"
+        },
+        {
+          "scale_form": 1,
+          "raw_score": 32,
+          "scaled_score": 498,
+          "achievement_level": "PM"
+        },
+        {
+          "scale_form": 1,
+          "raw_score": 33,
+          "scaled_score": 499,
+          "achievement_level": "PM"
+        },
+        {
+          "scale_form": 1,
+          "raw_score": 34,
+          "scaled_score": 501,
+          "achievement_level": "M"
+        },
+        {
+          "scale_form": 1,
+          "raw_score": 35,
+          "scaled_score": 503,
+          "achievement_level": "M"
+        },
+        {
+          "scale_form": 1,
+          "raw_score": 36,
+          "scaled_score": 504,
+          "achievement_level": "M"
+        },
+        {
+          "scale_form": 1,
+          "raw_score": 37,
+          "scaled_score": 506,
+          "achievement_level": "M"
+        },
+        {
+          "scale_form": 1,
+          "raw_score": 38,
+          "scaled_score": 507,
+          "achievement_level": "M"
+        },
+        {
+          "scale_form": 1,
+          "raw_score": 39,
+          "scaled_score": 509,
+          "achievement_level": "M"
+        },
+        {
+          "scale_form": 1,
+          "raw_score": 40,
+          "scaled_score": 511,
+          "achievement_level": "M"
+        },
+        {
+          "scale_form": 1,
+          "raw_score": 41,
+          "scaled_score": 512,
+          "achievement_level": "M"
+        },
+        {
+          "scale_form": 1,
+          "raw_score": 42,
+          "scaled_score": 514,
+          "achievement_level": "M"
+        },
+        {
+          "scale_form": 1,
+          "raw_score": 43,
+          "scaled_score": 516,
+          "achievement_level": "M"
+        },
+        {
+          "scale_form": 1,
+          "raw_score": 44,
+          "scaled_score": 519,
+          "achievement_level": "M"
+        },
+        {
+          "scale_form": 1,
+          "raw_score": 45,
+          "scaled_score": 521,
+          "achievement_level": "M"
+        },
+        {
+          "scale_form": 1,
+          "raw_score": 46,
+          "scaled_score": 523,
+          "achievement_level": "M"
+        },
+        {
+          "scale_form": 1,
+          "raw_score": 47,
+          "scaled_score": 526,
+          "achievement_level": "M"
+        },
+        {
+          "scale_form": 1,
+          "raw_score": 48,
+          "scaled_score": 529,
+          "achievement_level": "M"
+        },
+        {
+          "scale_form": 1,
+          "raw_score": 49,
+          "scaled_score": 533,
+          "achievement_level": "E"
+        },
+        {
+          "scale_form": 1,
+          "raw_score": 50,
+          "scaled_score": 537,
+          "achievement_level": "E"
+        },
+        {
+          "scale_form": 1,
+          "raw_score": 51,
+          "scaled_score": 542,
+          "achievement_level": "E"
+        },
+        {
+          "scale_form": 1,
+          "raw_score": 52,
+          "scaled_score": 549,
+          "achievement_level": "E"
+        },
+        {
+          "scale_form": 1,
+          "raw_score": 53,
+          "scaled_score": 560,
+          "achievement_level": "E"
+        },
+        {
+          "scale_form": 1,
+          "raw_score": 54,
+          "scaled_score": 560,
+          "achievement_level": "E"
+        },
+        {
+          "scale_form": 2,
+          "raw_score": 0,
+          "scaled_score": 440,
+          "achievement_level": "NM"
+        },
+        {
+          "scale_form": 2,
+          "raw_score": 1,
+          "scaled_score": 440,
+          "achievement_level": "NM"
+        },
+        {
+          "scale_form": 2,
+          "raw_score": 2,
+          "scaled_score": 441,
+          "achievement_level": "NM"
+        },
+        {
+          "scale_form": 2,
+          "raw_score": 3,
+          "scaled_score": 441,
+          "achievement_level": "NM"
+        },
+        {
+          "scale_form": 2,
+          "raw_score": 4,
+          "scaled_score": 442,
+          "achievement_level": "NM"
+        },
+        {
+          "scale_form": 2,
+          "raw_score": 5,
+          "scaled_score": 442,
+          "achievement_level": "NM"
+        },
+        {
+          "scale_form": 2,
+          "raw_score": 6,
+          "scaled_score": 443,
+          "achievement_level": "NM"
+        },
+        {
+          "scale_form": 2,
+          "raw_score": 7,
+          "scaled_score": 443,
+          "achievement_level": "NM"
+        },
+        {
+          "scale_form": 2,
+          "raw_score": 8,
+          "scaled_score": 448,
+          "achievement_level": "NM"
+        },
+        {
+          "scale_form": 2,
+          "raw_score": 9,
+          "scaled_score": 452,
+          "achievement_level": "NM"
+        },
+        {
+          "scale_form": 2,
+          "raw_score": 10,
+          "scaled_score": 455,
+          "achievement_level": "NM"
+        },
+        {
+          "scale_form": 2,
+          "raw_score": 11,
+          "scaled_score": 458,
+          "achievement_level": "NM"
+        },
+        {
+          "scale_form": 2,
+          "raw_score": 12,
+          "scaled_score": 461,
+          "achievement_level": "NM"
+        },
+        {
+          "scale_form": 2,
+          "raw_score": 13,
+          "scaled_score": 464,
+          "achievement_level": "NM"
+        },
+        {
+          "scale_form": 2,
+          "raw_score": 14,
+          "scaled_score": 466,
+          "achievement_level": "NM"
+        },
+        {
+          "scale_form": 2,
+          "raw_score": 15,
+          "scaled_score": 469,
+          "achievement_level": "NM"
+        },
+        {
+          "scale_form": 2,
+          "raw_score": 16,
+          "scaled_score": 471,
+          "achievement_level": "PM"
+        },
+        {
+          "scale_form": 2,
+          "raw_score": 17,
+          "scaled_score": 473,
+          "achievement_level": "PM"
+        },
+        {
+          "scale_form": 2,
+          "raw_score": 18,
+          "scaled_score": 475,
+          "achievement_level": "PM"
+        },
+        {
+          "scale_form": 2,
+          "raw_score": 19,
+          "scaled_score": 477,
+          "achievement_level": "PM"
+        },
+        {
+          "scale_form": 2,
+          "raw_score": 20,
+          "scaled_score": 479,
+          "achievement_level": "PM"
+        },
+        {
+          "scale_form": 2,
+          "raw_score": 21,
+          "scaled_score": 480,
+          "achievement_level": "PM"
+        },
+        {
+          "scale_form": 2,
+          "raw_score": 22,
+          "scaled_score": 482,
+          "achievement_level": "PM"
+        },
+        {
+          "scale_form": 2,
+          "raw_score": 23,
+          "scaled_score": 484,
+          "achievement_level": "PM"
+        },
+        {
+          "scale_form": 2,
+          "raw_score": 24,
+          "scaled_score": 485,
+          "achievement_level": "PM"
+        },
+        {
+          "scale_form": 2,
+          "raw_score": 25,
+          "scaled_score": 487,
+          "achievement_level": "PM"
+        },
+        {
+          "scale_form": 2,
+          "raw_score": 26,
+          "scaled_score": 489,
+          "achievement_level": "PM"
+        },
+        {
+          "scale_form": 2,
+          "raw_score": 27,
+          "scaled_score": 490,
+          "achievement_level": "PM"
+        },
+        {
+          "scale_form": 2,
+          "raw_score": 28,
+          "scaled_score": 492,
+          "achievement_level": "PM"
+        },
+        {
+          "scale_form": 2,
+          "raw_score": 29,
+          "scaled_score": 493,
+          "achievement_level": "PM"
+        },
+        {
+          "scale_form": 2,
+          "raw_score": 30,
+          "scaled_score": 495,
+          "achievement_level": "PM"
+        },
+        {
+          "scale_form": 2,
+          "raw_score": 31,
+          "scaled_score": 496,
+          "achievement_level": "PM"
+        },
+        {
+          "scale_form": 2,
+          "raw_score": 32,
+          "scaled_score": 498,
+          "achievement_level": "PM"
+        },
+        {
+          "scale_form": 2,
+          "raw_score": 33,
+          "scaled_score": 499,
+          "achievement_level": "PM"
+        },
+        {
+          "scale_form": 2,
+          "raw_score": 34,
+          "scaled_score": 501,
+          "achievement_level": "M"
+        },
+        {
+          "scale_form": 2,
+          "raw_score": 35,
+          "scaled_score": 503,
+          "achievement_level": "M"
+        },
+        {
+          "scale_form": 2,
+          "raw_score": 36,
+          "scaled_score": 504,
+          "achievement_level": "M"
+        },
+        {
+          "scale_form": 2,
+          "raw_score": 37,
+          "scaled_score": 506,
+          "achievement_level": "M"
+        },
+        {
+          "scale_form": 2,
+          "raw_score": 38,
+          "scaled_score": 508,
+          "achievement_level": "M"
+        },
+        {
+          "scale_form": 2,
+          "raw_score": 39,
+          "scaled_score": 509,
+          "achievement_level": "M"
+        },
+        {
+          "scale_form": 2,
+          "raw_score": 40,
+          "scaled_score": 511,
+          "achievement_level": "M"
+        },
+        {
+          "scale_form": 2,
+          "raw_score": 41,
+          "scaled_score": 513,
+          "achievement_level": "M"
+        },
+        {
+          "scale_form": 2,
+          "raw_score": 42,
+          "scaled_score": 515,
+          "achievement_level": "M"
+        },
+        {
+          "scale_form": 2,
+          "raw_score": 43,
+          "scaled_score": 517,
+          "achievement_level": "M"
+        },
+        {
+          "scale_form": 2,
+          "raw_score": 44,
+          "scaled_score": 519,
+          "achievement_level": "M"
+        },
+        {
+          "scale_form": 2,
+          "raw_score": 45,
+          "scaled_score": 522,
+          "achievement_level": "M"
+        },
+        {
+          "scale_form": 2,
+          "raw_score": 46,
+          "scaled_score": 524,
+          "achievement_level": "M"
+        },
+        {
+          "scale_form": 2,
+          "raw_score": 47,
+          "scaled_score": 527,
+          "achievement_level": "M"
+        },
+        {
+          "scale_form": 2,
+          "raw_score": 48,
+          "scaled_score": 529,
+          "achievement_level": "M"
+        },
+        {
+          "scale_form": 2,
+          "raw_score": 49,
+          "scaled_score": 533,
+          "achievement_level": "E"
+        },
+        {
+          "scale_form": 2,
+          "raw_score": 50,
+          "scaled_score": 537,
+          "achievement_level": "E"
+        },
+        {
+          "scale_form": 2,
+          "raw_score": 51,
+          "scaled_score": 542,
+          "achievement_level": "E"
+        },
+        {
+          "scale_form": 2,
+          "raw_score": 52,
+          "scaled_score": 548,
+          "achievement_level": "E"
+        },
+        {
+          "scale_form": 2,
+          "raw_score": 53,
+          "scaled_score": 559,
+          "achievement_level": "E"
+        },
+        {
+          "scale_form": 2,
+          "raw_score": 54,
+          "scaled_score": 560,
+          "achievement_level": "E"
+        }
+      ]
+    },
+    {
+      "assessment_id": "naep-math-g4-2024-national",
+      "kind": "national_reference",
+      "display_name": "NAEP - Grade 4 Mathematics - 2024 - National",
+      "accepts_individual_scores": false,
+      "record": {
+        "assessment": "National Assessment of Educational Progress (NAEP) Mathematics",
+        "grade": "4",
+        "administration": "2024",
+        "version": "Composite mathematics scale (NAEP data service subscale code MRPCM)",
+        "comparison_population": "A national sample of grade 4 students tested in 2024 (NAEP jurisdiction 'National', code NT). NAEP tests a sample and reports results for groups only.",
+        "geography": "United States",
+        "source": {
+          "agency": "National Center for Education Statistics (NCES)",
+          "title": "NAEP Data Service, 2024 grade 4 mathematics, national results",
+          "url": "https://www.nationsreportcard.gov/Dataservice/GetAdhocData.aspx?type=data&subject=mathematics&grade=4&subscale=MRPCM&variable=TOTAL&jurisdiction=NT,NP&stattype=MN:MN,PC:P1,PC:P2,PC:P5,PC:P7,PC:P9,ALC:BB,ALC:AB,ALC:AP,ALC:AD&Year=2024",
+          "file_sha256": "19c170eb21feb01f73c46922a5ab8dc7d22a15320056c32ab0c48fc103183624",
+          "retrieved": "2026-12-12",
+          "cut_scores_source": "https://nces.ed.gov/nationsreportcard/about/achieve.aspx"
+        },
+        "reuse_constraints": {
+          "reuse_status": "us_federal_statistical_data",
+          "public_render_eligible": true,
+          "note": "Data published by a U.S. federal statistical agency. NCES publications state that their content is in the public domain unless noted. Credit NCES as the source."
+        }
+      },
+      "scale": {
+        "name": "NAEP mathematics scale (grade 4)",
+        "min": 0,
+        "max": 500
+      },
+      "level_set": [
+        {
+          "code": "BB",
+          "label": "Below NAEP Basic",
+          "scaled_min": 0,
+          "scaled_max": 213
+        },
+        {
+          "code": "B",
+          "label": "NAEP Basic",
+          "scaled_min": 214,
+          "scaled_max": 248
+        },
+        {
+          "code": "P",
+          "label": "NAEP Proficient",
+          "scaled_min": 249,
+          "scaled_max": 281
+        },
+        {
+          "code": "A",
+          "label": "NAEP Advanced",
+          "scaled_min": 282,
+          "scaled_max": 500
+        }
+      ],
+      "comparison_scope": "national",
+      "reference": {
+        "average_scale_score": {
+          "value": 237.49,
+          "rounded": 237
+        },
+        "cut_scores": {
+          "NAEP Basic": 214,
+          "NAEP Proficient": 249,
+          "NAEP Advanced": 282
+        },
+        "percentile_scores": {
+          "10th": {
+            "value": 190.97,
+            "rounded": 191
+          },
+          "25th": {
+            "value": 215.29,
+            "rounded": 215
+          },
+          "50th": {
+            "value": 240.04,
+            "rounded": 240
+          },
+          "75th": {
+            "value": 261.8,
+            "rounded": 262
+          },
+          "90th": {
+            "value": 279.71,
+            "rounded": 280
+          }
+        },
+        "percent_of_students": {
+          "below NAEP Basic": {
+            "value": 23.99,
+            "rounded": 24
+          },
+          "at or above NAEP Basic": {
+            "value": 76.01,
+            "rounded": 76
+          },
+          "at or above NAEP Proficient": {
+            "value": 39.48,
+            "rounded": 39
+          },
+          "at NAEP Advanced": {
+            "value": 8.68,
+            "rounded": 9
+          }
+        }
+      },
+      "scope_notes": [
+        "NAEP reports no score for an individual student, school or classroom.",
+        "NAEP Proficient is NAEP's own standard. NCES states that it is not the same as meeting a state's grade-level expectations.",
+        "These figures describe the national sample in 2024 only."
+      ],
+      "verification": "Average, percentiles and percentages come from the saved NAEP Data Service response. The rounded average (237) and the percentages at or above Basic (76) and Proficient (39) match the published 2024 report card. Cut scores 214, 249 and 282 were confirmed by a search of NCES and NAGB pages on 2026-12-12; they are not in the saved response.",
+      "rows": []
+    },
+    {
+      "assessment_id": "tx-staar-math-g4-2025-spring",
+      "kind": "rights_gated",
+      "display_name": "Texas STAAR - Grade 4 Mathematics - Spring 2025",
+      "accepts_individual_scores": true,
+      "record": {
+        "assessment": "State of Texas Assessments of Academic Readiness (STAAR) Mathematics",
+        "grade": "4",
+        "administration": "Spring 2025",
+        "version": "English and Spanish forms, as the source labels the table",
+        "comparison_population": "Not shipped. The official table prints a percentile for each raw score.",
+        "geography": "Texas",
+        "source": {
+          "agency": "Texas Education Agency (TEA)",
+          "title": "STAAR Raw Score Conversion Table, Grade 4 Mathematics, Spring 2025",
+          "url": "https://tea.texas.gov/data-reports/student-assessment-results/raw-score-conversion-tables/2025-staar-4-math-rsss.pdf",
+          "retrieved": null
+        },
+        "reuse_constraints": {
+          "reuse_status": "permission_gated",
+          "public_render_eligible": false,
+          "note": "TEA's site policy (read 2026-07-11) says all content on the site is copyrighted by TEA. Parties other than Texas schools and Texas residents must 'get written approval from TEA to copy materials'. This dataset therefore ships 0 rows of the table and links to the official file.",
+          "policy_url": "https://tea.texas.gov/about-tea/welcome-and-overview/site-policies"
+        }
+      },
+      "comparison_scope": "state",
+      "rows": []
+    }
+  ],
+  "links": [],
+  "refusal_rule": {
+    "guardrail_rule": "NO_UNLINKED_RAW_MAPPING",
+    "text": "A comparison between two different tests is allowed only when a cited linking study for that pair is on the allow-list. Version 0.1 lists 0 studies, so every cross-test comparison is refused."
+  }
+}
