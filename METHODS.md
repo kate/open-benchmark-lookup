@@ -45,7 +45,7 @@ It lists only steps that were done. Each step names the file where you can see i
 - Extraction B: a separate AI run that wrote its own parser. Its instructions forbade it to read extraction A. Saved as `checks/extraction_b_ma_g4_math.csv`. See "How AI was used, and what limited it".
 - `check.py` compares them row by row. 110 of 110 rows agree.
 
-**A second official document.** The 4 level names and their score ranges (440 to 469, 470 to 499, 500 to 529, 530 to 560) match the values recorded from the 2024 MCAS technical report.
+**A second official document.** The 4 level names and their score ranges (440 to 469, 470 to 499, 500 to 529, 530 to 560) match the values recorded from the 2024 MCAS technical report. See "Relation to the larger dataset" for where those values were recorded.
 
 **Structure tests.** For each of the 2 test forms:
 
@@ -135,6 +135,15 @@ An AI coding agent did the hands-on work. The repository owner set the scope and
 | 3 | A draft example said raw score 28 maps to scaled score 500. The source table says 492. | Examples on the page come only from rows read from the source file. |
 | 4 | The first live test found 1 network request: the browser asked the host for a site icon. | The page now carries an empty inline icon. The count is 0. |
 | 5 | The check script listed the 3 Texas cut scores it tests for. | The script now stores their hashes. |
+
+## Relation to the larger dataset
+
+This demo is a small public part of a larger, private dataset by the same owner. On 2026-12-16 that dataset held 4,097 accepted records on state math standards, cut scores and NAEP results. An accepted record is one that passed that project's own checks.
+
+- **0 rows of this demo's data came from the larger dataset.** Code read the 110 Massachusetts rows and the NAEP 2024 figures from the files in `sources/`. The larger dataset holds no raw-to-scaled conversion table and no NAEP 2024 record.
+- **1 check uses the larger dataset.** The level names and score ranges in "A second official document" (section 2) come from one of its accepted records. That record was made before this demo. It cites the 2024 MCAS technical report, page 67, table 3-39: https://www.doe.mass.edu/mcas/tech/2024-technical-report.pdf
+- **What that check shows.** The demo's table was read from the Spring 2025 workbook. It agrees with values that were recorded separately, from a different official document.
+- **What this document does not claim.** The sections above describe this demo only. No practice of the larger project is claimed for it.
 
 ## Known limits
 
