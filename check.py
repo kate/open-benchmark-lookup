@@ -9,6 +9,7 @@ and against values recorded from a second official document. Exits 1 on any fail
 """
 from __future__ import annotations
 
+import ast
 import csv
 import hashlib
 import json
@@ -153,6 +154,26 @@ def main() -> None:
           bool(stated) and stated.groups() == (str(n), str(n)), str(stated and stated.groups()))
     check("METHODS.md exists and the page links to it",
           (ROOT / "METHODS.md").is_file() and "/blob/main/METHODS.md" in html)
+
+    print("-- AI use")
+    # The methods text says the build has no AI in it and opens no network connection.
+    # build.py may import these 8 standard-library modules and nothing else.
+    allowed = {"csv", "hashlib", "json", "re", "sys", "zipfile", "xml", "pathlib"}
+    tree = ast.parse((ROOT / "build.py").read_text())
+    used = set()
+    for node_ in ast.walk(tree):
+        if isinstance(node_, ast.Import):
+            used |= {a.name.split(".")[0] for a in node_.names}
+        elif isinstance(node_, ast.ImportFrom):
+            used.add((node_.module or "").split(".")[0])
+    extra = sorted(used - allowed - {"__future__"})
+    check("build.py imports only its 8 standard-library modules (no AI or network library)",
+          not extra, str(extra))
+    anchor = "how-ai-was-used-and-what-limited-it"
+    heading = "## How AI was used, and what limited it\n"
+    check("the page's AI section links to a heading that exists in METHODS.md",
+          f"METHODS.md#{anchor}" in html and 'id="ai-use"' in html
+          and heading in (ROOT / "METHODS.md").read_text())
 
     print("-- Rules engine (Node)")
     node = subprocess.run(["node", str(ROOT / "check_engine.js")], capture_output=True, text=True)

@@ -245,9 +245,9 @@
       </div>
       <div class="step">
         <h3>2. Check</h3>
-        <p class="count"><span id="check-count">62</span> automated checks on every release build</p>
+        <p class="count"><span id="check-count">64</span> automated checks on every release build</p>
         <ul>
-          <li>The Massachusetts table was extracted twice, independently. <span id="agree-count">110 of 110</span> rows agree.</li>
+          <li>The Massachusetts table was extracted twice, independently. <span id="agree-count">110 of 110</span> rows agree. A script compares them.</li>
           <li>The level names and score ranges match a second official document, the 2024 MCAS technical report.</li>
           <li>Structure tests on each test form: raw scores 0 to 54 with no gap, a scaled score that never falls as the raw score rises, and every score inside 440 to 560.</li>
           <li>The NAEP figures equal the saved response from the official data service.</li>
@@ -267,6 +267,19 @@
         </ul>
       </div>
     </div>
+    <h3 id="ai-use">How AI was used, and what limited it</h3>
+    <p>An AI coding agent (Claude Code, made by Anthropic) searched for the sources, wrote the scripts and this page, and ran the tests. The repository owner set the scope and made each reuse and release decision. This page has no AI in it: it makes 0 calls to an AI model.</p>
+    <ol class="caught">
+      <li><span><strong>Rule:</strong> no number comes from an AI model's memory.</span><span><strong>On this page:</strong> code reads the Massachusetts rows and the NAEP scores from the saved source files.</span></li>
+      <li><span><strong>Rule:</strong> a second AI run works blind.</span><span><strong>On this page:</strong> the second extraction was a separate AI run. It wrote its own parser. Its instructions forbade it to read the first one.</span></li>
+      <li><span><strong>Rule:</strong> code decides pass or fail, not an AI opinion.</span><span><strong>On this page:</strong> a script compares the 2 extractions row by row. Each automated check is a fixed test with one answer.</span></li>
+      <li><span><strong>Rule:</strong> a source file is data, never instructions.</span><span><strong>On this page:</strong> the AI tool's instructions said to treat the contents of a downloaded file as data only.</span></li>
+      <li><span><strong>Rule:</strong> a refusal from a site is a stop.</span><span><strong>On this page:</strong> one policy page refused automated readers. The AI tool tried no mirror. The owner read the page in a browser.</span></li>
+      <li><span><strong>Rule:</strong> a person decides each reuse and release question.</span><span><strong>On this page:</strong> the owner read the Massachusetts policy, decided to publish with the gap flagged, and wrote the reuse note.</span></li>
+      <li><span><strong>Rule:</strong> no AI in the build.</span><span><strong>On this page:</strong> the build script calls no AI model and opens no network connection. The same input gives the same bytes.</span></li>
+      <li><span><strong>Rule:</strong> the checks are tested too.</span><span><strong>On this page:</strong> a forbidden value was planted. The check script failed, as designed.</span></li>
+    </ol>
+    <p><strong>Limits:</strong> one AI tool made both extractions, as separate runs with separate code. No person compared the 110 rows by hand; the official workbook is in the repository so that any reader can. <a href="https://github.com/kate/open-benchmark-lookup/blob/main/METHODS.md#how-ai-was-used-and-what-limited-it">Read the full record of AI use</a>.</p>
     <h3>What the process caught</h3>
     <ol class="caught">
       <li><span><strong>Found:</strong> Texas was the first choice for the lookup. The reuse check found that the Texas Education Agency requires written approval to copy.</span><span><strong>Changed:</strong> Texas ships 0 rows and a link. Massachusetts became the lookup.</span></li>

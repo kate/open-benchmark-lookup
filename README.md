@@ -30,6 +30,10 @@ shipped. The Massachusetts table was extracted twice, independently; 110 of 110 
 page has a "How the data was found, checked and organized" section, and [METHODS.md](METHODS.md)
 has the full record, including 5 things the process caught.
 
+An AI coding agent did the hands-on work under 8 stated rules. For example: no number comes from an
+AI model's memory, and code decides pass or fail. The page itself makes 0 calls to an AI model. See
+[How AI was used, and what limited it](METHODS.md#how-ai-was-used-and-what-limited-it).
+
 ## Reuse status of each source
 
 | Source | `reuse_status` | Shipped | Why |
@@ -67,7 +71,7 @@ python3 build.py --release
 python3 check.py --release
 ```
 
-`check.py` runs 62 checks. It confirms that:
+`check.py` runs 64 checks. It confirms that:
 
 - the source workbook matches its recorded SHA-256;
 - two independent extractions of the Massachusetts rows agree;
@@ -99,4 +103,5 @@ source" above. This covers the files in `sources/`, `data/` and `checks/`, and t
 
 ## Notes
 
-Built with AI coding assistance.
+Built with AI coding assistance. [METHODS.md](METHODS.md#how-ai-was-used-and-what-limited-it) states
+which tool, what it did, and what limited it.

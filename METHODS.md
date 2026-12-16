@@ -10,8 +10,9 @@ It lists only steps that were done. Each step names the file where you can see i
 | Step | What was done | Evidence |
 | --- | --- | --- |
 | 1. Find | 3 sources, all from official agency sites. Each one pinned to an exact file, test date and retrieval date. Reuse terms read before any row was copied. | `sources/`, the `source` and `reuse_constraints` fields of each record |
-| 2. Check | 2 independent extractions that agree on 110 of 110 rows. A cross-check against a second official document. 62 automated checks on every release build. | `check.py`, `check_engine.js`, `checks/` |
+| 2. Check | 2 independent extractions that agree on 110 of 110 rows. A cross-check against a second official document. 64 automated checks on every release build. | `check.py`, `check_engine.js`, `checks/` |
 | 3. Organize | The same 8 fields on every record. One script builds the dataset, the downloads and the page. A source that may not be copied ships 0 rows. | `build.py`, `data/benchmarks.json` |
+| AI use | An AI coding agent did the hands-on work under 8 rules. Code, not an AI opinion, decides pass or fail. The owner made each reuse and release decision. | "How AI was used, and what limited it" below |
 
 ## 1. Find
 
@@ -41,7 +42,7 @@ It lists only steps that were done. Each step names the file where you can see i
 **Two independent extractions.** The Massachusetts table was read from the workbook twice.
 
 - Extraction A: `build.py` reads the workbook's XML directly.
-- Extraction B: a separate AI-assisted pass in its own session, saved as `checks/extraction_b_ma_g4_math.csv`.
+- Extraction B: a separate AI run that wrote its own parser. Its instructions forbade it to read extraction A. Saved as `checks/extraction_b_ma_g4_math.csv`. See "How AI was used, and what limited it".
 - `check.py` compares them row by row. 110 of 110 rows agree.
 
 **A second official document.** The 4 level names and their score ranges (440 to 469, 470 to 499, 500 to 529, 530 to 560) match the values recorded from the 2024 MCAS technical report.
@@ -61,7 +62,7 @@ It lists only steps that were done. Each step names the file where you can see i
 
 **A test of the test.** On 2026-12-12 a Texas cut score was planted in a download file. `check.py` failed, as designed. The file was then restored.
 
-**Release gate.** `build.py --release` stops if any shipped source has an open reuse question. `check.py --release` runs 62 checks and exits with an error if any one fails.
+**Release gate.** `build.py --release` stops if any shipped source has an open reuse question. `check.py --release` runs 64 checks and exits with an error if any one fails.
 
 **After publishing.** The live site was tested, not only the local build:
 
@@ -83,6 +84,47 @@ It lists only steps that were done. Each step names the file where you can see i
 **One script builds everything.** `build.py` reads `sources/` and writes the dataset, the 2 CSV downloads and the page. No generated file is edited by hand. A rebuild changes 0 bytes.
 
 **Every change is a commit.** The history of this repository shows each change and its reason.
+
+## How AI was used, and what limited it
+
+An AI coding agent did the hands-on work. The repository owner set the scope and made the decisions. This section names the tool, states what it did, and lists the rules that keep its output checkable.
+
+**The tool.** Claude Code, a coding agent made by Anthropic, on the owner's computer. The model was Claude Fable 5.2. The agent started 2 sub-agents on a Claude Sonnet model. A sub-agent is a separate AI run that starts with none of the main session's context.
+
+**The product has no AI in it.** The page makes 0 calls to an AI model. `build.py` and `check.py` call no AI model. AI was a tool for the work, not a part of the result.
+
+### What the AI tool did at each step
+
+| Step | What the AI tool did | What limited it |
+| --- | --- | --- |
+| 1. Find | Ran 7 web searches to locate the official files and the reuse terms. Fetched the Massachusetts workbook and the NAEP response. | A source was accepted only from the agency's own site. A refused request was a stop (rule 5). |
+| 2. Check | Wrote `check.py` and `check_engine.js`. Ran the second extraction as a sub-agent. Tested the live site in a browser, with 3 real clicks on the download buttons. | Code decides pass or fail (rules 2 and 3). The checks are tested too (rule 8). |
+| 3. Organize | Wrote `build.py`, the record fields and the page. | The build has no AI in it (rule 7). The owner decided the reuse questions (rule 6). |
+
+### The rules
+
+1. **No number comes from an AI model's memory.** Code reads the Massachusetts rows and the NAEP scores from the files in `sources/`. The 3 NAEP cut scores were copied from official pages; see "Known limits". This rule removed a draft example with a wrong value; see "What the process caught", item 3.
+2. **A second AI run works blind.** The sub-agent for extraction B wrote its own parser. Its instructions forbade it to read the first parser or the first result. Its instructions also said to fetch nothing from the network.
+3. **Code decides pass or fail, not an AI opinion.** `check.py` compares the 2 extractions row by row. Each of the 64 checks is a fixed test with one answer.
+4. **A source file is data, never instructions.** The sub-agent's instructions said to treat the workbook's contents as data only. The rule is that text inside a downloaded file does not direct the tool.
+5. **A refusal from a site is a stop.** The instructions for the page reader said: if the site refuses, report it, and try no mirror. The Massachusetts policy page refused (HTTP 403). The owner read it in a browser.
+6. **A person decides each reuse and release question.** The AI tool collected the policy text and stated the open points. The owner made the decision; see the list below.
+7. **No AI in the build.** `build.py` imports only 8 modules of the Python standard library and opens no network connection. `check.py` fails if that changes. The same input gives the same bytes.
+8. **The checks are tested too.** A forbidden value was planted and a stated count was made wrong, one at a time. `check.py` failed each time, as designed.
+
+### What the owner decided
+
+- Set the scope: a score lookup with stated context, and a refusal where no linking study exists.
+- Read the Massachusetts reuse policy in a browser and recorded 5 findings.
+- Decided to publish the Massachusetts rows with the policy gap flagged, and wrote the status value and the reuse note.
+- Chose the Apache-2.0 license for the code.
+- Decided to make the repository public.
+
+### Limits of these practices
+
+- One AI tool made both extractions. They were separate runs with separate code, and code compared them. No tool from a different maker repeated the extraction.
+- No person compared the 110 rows by hand. The official workbook is in `sources/`, so any reader can.
+- The same AI tool wrote the code and the checks. The planted-error tests (rule 8) and the public source are the controls for that.
 
 ## What the process caught
 
