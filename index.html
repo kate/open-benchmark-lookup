@@ -122,6 +122,16 @@
         overflow: auto; max-height: 70vh; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
   code { font-family: var(--font-mono); font-size: 0.875em; }
   section.below { padding-bottom: var(--space-xl); }
+  /* Methods: 3 steps side by side, stacked on narrow screens */
+  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md); }
+  .steps > * { min-width: 0; }
+  .step { background: var(--color-surface); border: 1px solid var(--color-border); border-top: 3px solid var(--color-primary); border-radius: var(--radius-sm); padding: var(--space-sm) var(--space-md) var(--space-md); }
+  .step h3 { margin-top: var(--space-xs); font-size: 1rem; }
+  .step .count { color: var(--color-text-muted); font-size: 0.875rem; margin: 0 0 var(--space-sm); }
+  .step ul, ol.caught { margin: 0; padding-left: 1.25rem; }
+  .step li, ol.caught li { margin-bottom: var(--space-sm); }
+  ol.caught li span { display: block; }
+  @media (max-width: 860px) { .steps { grid-template-columns: minmax(0, 1fr); } }
   section.below .panel + .panel { margin-top: var(--space-lg); }
   footer { color: var(--color-text-muted); font-size: 0.875rem; padding: 0 0 var(--space-xl); }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -139,6 +149,7 @@
       <button class="btn secondary small" type="button" id="dl-ma">Massachusetts table (CSV)</button>
       <button class="btn secondary small" type="button" id="dl-naep">NAEP figures (CSV)</button>
       <a href="#provenance">Sources and record fields</a>
+      <a href="#methods">How the data was made</a>
       <a href="https://github.com/kate/open-benchmark-lookup">Source repository</a>
     </nav>
   </div>
@@ -217,6 +228,53 @@
     <h2 id="prov-h">Sources and record fields</h2>
     <p>Each benchmark record carries the same 8 fields. A source that may not be copied ships 0 rows and a link.</p>
     <div class="scroll" id="prov-table"></div>
+  </div>
+  <div class="panel" id="methods" aria-labelledby="methods-h">
+    <h2 id="methods-h">How the data was found, checked and organized (methods)</h2>
+    <p>Every number on this page went through the same 3 steps. Each step is recorded in the source repository: one script builds the data and a second script checks it.</p>
+    <div class="steps">
+      <div class="step">
+        <h3>1. Find</h3>
+        <p class="count">3 sources, all from official agency sites</p>
+        <ul>
+          <li>Each source comes from the agency that publishes it: the Massachusetts education department, the National Center for Education Statistics, the Texas Education Agency. No mirror or third-party copy.</li>
+          <li>Each source is pinned to an exact file, worksheet, test date and retrieval date. The Massachusetts workbook also has a SHA-256 hash (a fingerprint of the file).</li>
+          <li>Site rules were followed. Requests kept the delay that the Massachusetts site asks for. One policy page refused automated readers, so a person read it in a browser.</li>
+          <li>The reuse terms of each source were read before any row was copied.</li>
+        </ul>
+      </div>
+      <div class="step">
+        <h3>2. Check</h3>
+        <p class="count"><span id="check-count">62</span> automated checks on every release build</p>
+        <ul>
+          <li>The Massachusetts table was extracted twice, independently. <span id="agree-count">110 of 110</span> rows agree.</li>
+          <li>The level names and score ranges match a second official document, the 2024 MCAS technical report.</li>
+          <li>Structure tests on each test form: raw scores 0 to 54 with no gap, a scaled score that never falls as the raw score rises, and every score inside 440 to 560.</li>
+          <li>The NAEP figures equal the saved response from the official data service.</li>
+          <li>A release build stops if a check fails or a reuse question is open.</li>
+          <li>The live site was tested after publishing: the served page equals the build, and each download equals its file in the repository.</li>
+        </ul>
+      </div>
+      <div class="step">
+        <h3>3. Organize</h3>
+        <p class="count">The same 8 fields on every record</p>
+        <ul>
+          <li>Each record states the test, grade, test date, version, comparison group, place, source and reuse limits.</li>
+          <li>Where a source prints no percentile, the field is empty. No percentile is estimated.</li>
+          <li>A comparison between two tests needs a cited linking study on a list. The list has 0 entries in v0.1, so each such comparison is refused with a reason.</li>
+          <li>A source that may not be copied ships 0 rows and a link.</li>
+          <li>One script builds the dataset, the downloads and this page from the source files. No generated file is edited by hand.</li>
+        </ul>
+      </div>
+    </div>
+    <h3>What the process caught</h3>
+    <ol class="caught">
+      <li><span><strong>Found:</strong> Texas was the first choice for the lookup. The reuse check found that the Texas Education Agency requires written approval to copy.</span><span><strong>Changed:</strong> Texas ships 0 rows and a link. Massachusetts became the lookup.</span></li>
+      <li><span><strong>Found:</strong> the Massachusetts reuse policy names a different state office and does not define "unaltered" for an extract.</span><span><strong>Changed:</strong> the record and this page state both gaps. Neither claims permission.</span></li>
+      <li><span><strong>Found:</strong> a draft example said raw score 28 maps to scaled score 500. The source table says 492.</span><span><strong>Changed:</strong> examples come only from rows read from the source file.</span></li>
+      <li><span><strong>Found:</strong> the first live test showed 1 network request. The browser had asked the host for a site icon.</span><span><strong>Changed:</strong> the page carries an empty inline icon. The count is 0.</span></li>
+    </ol>
+    <p><a href="https://github.com/kate/open-benchmark-lookup/blob/main/METHODS.md">Read the full methods document</a>, with the file that shows each step.</p>
   </div>
   <div class="panel">
     <h2>How the rules work</h2>

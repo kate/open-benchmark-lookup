@@ -19,6 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 FAILED = 0
+COUNT = 0  # checks run by this script; the Node engine checks are counted from their output
 
 # Pinned on 2026-12-12 when the workbook was downloaded from doe.mass.edu.
 MA_SHA256 = "9bc68286e12e48709056260fd2efcfed0bdd882eb7a29c7fd99aab18df9ac606"
@@ -38,7 +39,8 @@ TX_CUT_HASHES = {
 
 
 def check(name: str, ok: bool, detail: str = "") -> None:
-    global FAILED
+    global FAILED, COUNT
+    COUNT += 1
     print(("PASS  " if ok else "FAIL  ") + name + ("" if ok or not detail else f"  -> {detail}"))
     if not ok:
         FAILED += 1
@@ -144,6 +146,14 @@ def main() -> None:
     check("page loads nothing from the network and stores nothing", not loads, str(loads))
     check("no build marker left in index.html", "/*__" not in html)
 
+    print("-- Methods section")
+    n = len(rows)
+    stated = re.search(r'<span id="agree-count">(\d+) of (\d+)</span>', html)
+    check("methods section states the real row count for the two extractions",
+          bool(stated) and stated.groups() == (str(n), str(n)), str(stated and stated.groups()))
+    check("METHODS.md exists and the page links to it",
+          (ROOT / "METHODS.md").is_file() and "/blob/main/METHODS.md" in html)
+
     print("-- Rules engine (Node)")
     node = subprocess.run(["node", str(ROOT / "check_engine.js")], capture_output=True, text=True)
     print(node.stdout.rstrip())
@@ -156,6 +166,18 @@ def main() -> None:
     else:
         print(f"INFO  release status: {ds['dataset']['release_status']}"
               + (f" ({'; '.join(blockers)})" if blockers else ""))
+
+    # The page, the README and METHODS.md state how many checks a release run makes.
+    # Total = this script's checks + the Node engine checks + this check itself.
+    # A plain run skips 1 check (the release gate), so it is added back.
+    engine_count = len(re.findall(r"^(?:PASS|FAIL)", node.stdout, re.M))
+    total = COUNT + engine_count + 1 + (0 if release else 1)
+    on_page = re.search(r'<span id="check-count">(\d+)</span>', html)
+    in_readme = re.search(r"runs (\d+) checks", (ROOT / "README.md").read_text())
+    in_methods = re.search(r"runs (\d+) checks", (ROOT / "METHODS.md").read_text())
+    said = [m.group(1) if m else None for m in (on_page, in_readme, in_methods)]
+    check(f"page, README and METHODS.md state the real number of checks ({total})",
+          said == [str(total)] * 3, str(said))
 
     print()
     print(f"{FAILED} check(s) FAILED" if FAILED else "ALL CHECKS PASSED")

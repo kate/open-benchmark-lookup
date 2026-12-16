@@ -23,6 +23,13 @@ Every benchmark record carries the same 8 fields: `assessment`, `grade`, `admini
 The page has 3 downloads: the dataset (JSON), the Massachusetts table (CSV) and the NAEP
 figures (CSV). A toggle shows each result as raw JSON.
 
+## How the data was made
+
+Each source was found on an official agency site, pinned to an exact file, and checked before it
+shipped. The Massachusetts table was extracted twice, independently; 110 of 110 rows agree. The
+page has a "How the data was found, checked and organized" section, and [METHODS.md](METHODS.md)
+has the full record, including 5 things the process caught.
+
 ## Reuse status of each source
 
 | Source | `reuse_status` | Shipped | Why |
@@ -45,6 +52,7 @@ figures (CSV). A toggle shows each result as raw JSON.
 | `data/` | The dataset (JSON) and the two CSV downloads. Generated. |
 | `sources/` | The official Massachusetts workbook, unchanged, and the saved NAEP data service response |
 | `checks/extraction_b_ma_g4_math.csv` | A second, independent extraction of the 110 Massachusetts rows |
+| `METHODS.md` | How the data was found, checked and organized, with what the process caught |
 | `LICENSE` | Apache License 2.0, for the code only |
 
 ## Rebuild and check
@@ -59,7 +67,7 @@ python3 build.py --release
 python3 check.py --release
 ```
 
-`check.py` runs 59 checks. It confirms that:
+`check.py` runs 62 checks. It confirms that:
 
 - the source workbook matches its recorded SHA-256;
 - two independent extractions of the Massachusetts rows agree;
